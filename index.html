@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>سجل المصاريف الصوتي</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    body{font-family:system-ui,Segoe UI,Arial;direction:rtl;padding:16px;background:#f7f7f8;color:#111}
+    header{display:flex;gap:12px;align-items:center}
+    button{padding:10px 14px;border-radius:10px;border:1px solid #ddd;background:white}
+    .big{font-size:18px}
+    #items{margin-top:12px}
+    .item{padding:8px;border-radius:8px;background:#fff;margin-bottom:8px;display:flex;justify-content:space-between}
+    .summary{margin-top:16px;background:#fff;padding:12px;border-radius:8px}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    audio{width:100%;margin-top:8px}
+    .danger{background:#ffecec;border-color:#ffb3b3}
+    footer{margin-top:20px;font-size:12px;color:#666}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>سجل المصاريف الصوتي</h1>
+    <div id="status" style="margin-left:auto">أوفلاين</div>
+  </header>
+
+  <section>
+    <div class="controls">
+      <button id="startRec" class="big">🎤 سجل صوت</button>
+      <button id="stopRec" disabled>⏹ إيقاف</button>
+      <button id="transcribe" disabled>🔤 تحويل لنص (لو متاح)</button>
+      <button id="saveText">💾 حفظ من النص</button>
+      <button id="syncBtn">🔁 مزامنة مع Google Sheet</button>
+    </div>
+
+    <div style="margin-top:10px">
+      <label>النص الناتج / ادخل مصاريفك هنا:</label>
+      <textarea id="transcript" rows="4" style="width:100%;padding:8px;border-radius:8px"></textarea>
+    </div>
+
+    <div id="audioContainer"></div>
+
+    <div style="margin-top:12px">
+      <label>المصاريف المُسجلة (محلياً):</label>
+      <div id="items"></div>
+    </div>
+
+    <div class="summary" id="dailySummary"></div>
+    <div class="summary" id="monthlySummary"></div>
+  </section>
+
+  <footer>
+    نصيحة: لو المتصفح لا يدعم تحويل الصوت لنص، سجّل الصوت ثم استخدم زر حفظ النص وادخل العناصر يدوياً أو انسخ النص بعد سماعه.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
